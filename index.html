@@ -37,126 +37,121 @@
   <header>
     <h1>Agency OS <span>Radar</span></h1>
     <div class="tagline">Daily open-source discoveries for a one-person AI software agency</div>
-    <div class="tagline date">Report date: Thursday, December 3, 2026 &middot; Agency OS Edition &middot; Addis Ababa (EAT)</div>
+    <div class="tagline date">Report date: Friday, December 4, 2026 &middot; Agency OS Edition &middot; Addis Ababa (EAT)</div>
   </header>
-
   <section>
     <h2>Start Here (plain English)</h2>
-    <p><strong>The problem:</strong> an AI coding agent is powerful but chaotic. Give three agents the same project and you get three overlapping chat threads, lost context, silent conflicts, and no clear place where <em>you</em> decide. A one-person agency does not need more raw agent power; it needs an environment that keeps the work visible, hands context between stages, and pulls you in exactly when judgment matters.</p>
-    <p><strong>The solution in today's radar:</strong> <a href="https://github.com/Navide-dev/Navide">Navide-dev/Navide</a>, an open-source, local-first engineering environment built for one person directing multiple coding agents. It shipped a fresh release (v0.2.52) yesterday, December 2, 2026, runs natively on Windows, macOS and Linux, and its Genesis pipeline already includes a dedicated security-review stage.</p>
-    <p class="muted">One featured item per day, per the format confirmed Nov 5, 2026 (re-confirmed Nov 10, 2026). Repo facts, the LICENSE file text and commit dates verified directly from GitHub on Dec 3, 2026. Prior reports featured machinist, OMA, Orkas, dzh-superagent, Betterleaks, Spec Kit, CodeAF, Fabro, zeroshot, dzhng/skills, OpenHands, SWE-AF, AgentTeams, Paperclip, Tares, Orchestrator.inc, Tencent/LoopForge, agent-smith, saaf-software-factory, SuperPlane, openfabriq, mitaku/andon, langchain-ai/open-swe, bastani-inc/atomic, melcutz/software-factory, constellation-works/orbit, dynamous-community/archon-software-factory, mrinalwadhwa/fluent, nightgaunge and PrimeIntellect-ai/prime-agent, so today's pick is not a repeat. Agency OS compatibility is marked plausible/untested, never assumed.</p>
+    <p><strong>The problem:</strong> a solo AI agency does not run out of agent power; it runs out of <em>judgment bandwidth</em>. Someone still has to decide what a finding means, whether the fix is real, and when the work is done &mdash; and an agent that grades its own homework tends to hand back confident, unverified answers.</p>
+    <p><strong>The solution in today's radar:</strong> <a href="https://github.com/strands-agents/devtools">strands-agents/devtools</a> &mdash; the <strong>Strands Factory</strong> (in the <code>strands-factory</code> folder), the open-source reference architecture the Strands team at AWS uses to build its own SDKs. It is one orchestrating agent, reachable from GitHub, Slack, terminal, editor or web portal, whose every shell command runs in a separate sandbox, whose every change arrives as a pull request a human must approve, and whose every task is judged by a <em>second</em> agent (a critic) before it is declared done. Last week's big reveal: this factory built the Strands Harness and Harness SDK in Rust, logging all 291 of its own decisions for human review.</p>
+    <p class="muted">One featured item per day, per the format confirmed Nov 5, 2026 (re-confirmed Nov 10, 2026). Repo facts, the LICENSE file text and commit dates verified directly from GitHub, and the factory's behavior from the Strands team's Dec 1, 2026 announcement blog post, on Dec 4, 2026. Prior reports featured machinist, OMA, Orkas, dzh-superagent, Betterleaks, Spec Kit, CodeAF, Fabro, zeroshot, dzhng/skills, OpenHands, SWE-AF, AgentTeams, Paperclip, Tares, Orchestrator.inc, Tencent/LoopForge, agent-smith, saaf-software-factory, SuperPlane, openfabriq, mitaku/andon, langchain-ai/open-swe, bastani-inc/atomic, melcutz/software-factory, constellation-works/orbit, dynamous-community/archon-software-factory, mrinalwadhwa/fluent, nightgaunge, PrimeIntellect-ai/prime-agent and Navide-dev/Navide, so today's pick is not a repeat. Agency OS compatibility is marked plausible/untested, never assumed.</p>
   </section>
 
   <section>
-    <h2>The Featured Factory: Navide-dev/Navide &mdash; a local-first environment for one engineer directing an AI engineering force <span class="badge b-test">TEST NOW</span></h2>
+    <h2>The Featured Factory: Strands Factory (strands-agents/devtools) &mdash; an autonomous maintainer agent with a critic, a sandbox and a human gate <span class="badge b-test">TEST NOW</span></h2>
     <ul>
-      <li><strong>Link:</strong> <a href="https://github.com/Navide-dev/Navide">github.com/Navide-dev/Navide</a> &mdash; an Electron 44 + Vue 3 desktop application with a Python 3.12 component, wrapping multiple coding agents in one workspace with goals, sessions, pipeline stages and acceptance evidence.</li>
-      <li><strong>License (verified from the LICENSE file, Dec 3, 2026):</strong> MIT (Copyright (c) 2026 NT IT). Free for commercial use; keep the notice when redistributing.</li>
-      <li><strong>Verified repo facts:</strong> v0.2.52 released Dec 2, 2026 (release commit <code>5c36c6bb</code>, with same-day changelog and fix follow-ups through 20:01 UTC). Platforms per README badge: macOS, Linux, Windows. Search snapshot on Dec 3, 2026 reported 45 stars &mdash; a young project; treat star counts as approximate. The README self-reports 4,182 commits and 87 releases since May 28, 2026 (self-reported numbers, flagged as such).</li>
-      <li><strong>Classification:</strong> update to an established, very actively developed project. Not a new project, not previously featured on this radar.</li>
-      <li><strong>What it is (simple English):</strong> Navide is not another chat panel inside a traditional IDE; it is an environment where you turn a goal into independent agent sessions with assigned roles and configurable development stages. It has three loops: <em>Genesis</em> (idea to first working form through a pipeline of requirements, planning, design, implementation, security review and testing), <em>Evolution</em> (the repeated daily loop of features, defects, tests and maintenance), and <em>Intervention</em> (precise human control with diff, editor, terminal, diagnostics, git and tests when ambiguity, risk or an irreversible decision appears).</li>
-      <li><strong>The distinctive trick:</strong> workspace-scoped "private project intelligence" under <code>&lt;workspace&gt;/.agent-team/</code>, excluded from Git, carries state, prior runs, session information and handoffs across agent conversations &mdash; so context survives the individual session, which is the failure mode of plain chat-driven coding.</li>
-      <li><strong>Why it matters to a vibe coder:</strong> it directly attacks coordination, the actual bottleneck when one person runs many agents. And it is refreshingly honest: the README states that "Navide builds Navide" is first-party dogfooding evidence, not independent validation &mdash; the next proof must come from other engineers.</li>
-      <li><strong>Costs (real):</strong> the code is free, but the coding agents it orchestrates (Claude Code, Codex CLIs and similar) are billed by your own subscriptions or API keys. Nothing here removes model costs.</li>
-      <li><strong>Windows compatibility:</strong> Windows is a first-class platform (README platform badge, Windows installers in releases; the 0.2.52 changelog even records a measured Windows packaged-build cold start of 1.8 seconds). Desktop app, not a CLI daemon &mdash; friendly for Windows users.</li>
+      <li><strong>Link:</strong> <a href="https://github.com/strands-agents/devtools">github.com/strands-agents/devtools</a> &mdash; Strands Factory lives in the <a href="https://github.com/strands-agents/devtools/tree/main/strands-factory">strands-factory</a> folder of the devtools repository (Python, 62 stars, created Jan 2026). Announced and open-sourced Dec 1, 2026; the factory code landed in commit #94 on Nov 27, 2026.</li>
+      <li><strong>Classification:</strong> <em>new project</em> (open-sourced one week ago), not a new release or an update to an existing repo.</li>
+      <li><strong>License (verified from the LICENSE file, Dec 4, 2026):</strong> Apache License 2.0. Free for commercial use; keep the notice and state changes when redistributing.</li>
+      <li><strong>What it does in simple English:</strong> you ask for work in plain language from wherever you already are &mdash; a GitHub @mention, a Slack DM, the terminal, your editor (ACP/MCP), or a web portal that installs on your phone. One orchestrating agent classifies the job, delegates to parallel subagents on three model tiers (small/fast, default, strongest), runs every command in a separate sandbox runtime with narrower credentials than the agent itself, and reports back on the same surface. It reviews pull requests (running experiments against both base and head commits), reproduces bug reports, triages issues, turns issues into tested pull requests, ports changes between SDK languages, checks dependency bumps and drafts release notes &mdash; some of it on schedules it creates itself.</li>
+      <li><strong>The two ideas that matter:</strong> (1) <em>a goal loop with a critic</em> &mdash; when the worker agent stops, a second agent with the same tools and sandbox re-reads the files, re-runs the tests, and checks the work against <code>GOALS.md</code> acceptance criteria from the skill, sending it back up to three times; (2) <em>a credential split</em> &mdash; the agent runtime holds tokens, sessions and memory and has no shell; the sandbox runtime has shell and git but never sees the GitHub token. If no sandbox is configured, the agent refuses to start.</li>
+      <li><strong>Recent verified activity:</strong> the factory's announcement post is dated Dec 1, 2026; the repository's latest commit is Nov 27, 2026 (7 days before this report). The team's live deployment ("Strandly") has been running on the strands-agents organization since late June 2026.</li>
+      <li><strong>Why it matters to a vibe coder:</strong> it demonstrates, with a shipped product, the three things a one-person agency struggles to enforce alone &mdash; verification by a separate agent instead of self-grading, credential isolation for unattended runs, and a human approval gate before anything merges.</li>
+      <li><strong>Real costs (open source &ne; free):</strong> the code is free; running it is not. It deploys into <em>your</em> AWS account with CDK: an Amazon Bedrock AgentCore Runtime for the agent, a persistent EC2 instance with a 40 GiB encrypted volume per sandbox session, DynamoDB and S3 for state, and Bedrock model tokens for every agent and subagent call. Expect meaningful AWS spend during real workloads; there is no meaningful local-only mode.</li>
+      <li><strong>Windows status:</strong> the factory itself runs in AWS, so the host OS does not matter. The generated client CLI is a Python wheel (<code>pipx install</code>), which runs on Windows; the web portal works in any browser. The factory's own CI and docs target Linux-style environments for the sandbox.</li>
     </ul>
   </section>
 
   <section>
-    <h2>The Factory Map: Navide mapped onto the Agency OS lifecycle</h2>
+    <h2>The Factory Map: Strands Factory onto the Agency OS lifecycle</h2>
     <table>
-      <tr><th>Agency OS stage</th><th>Factory component</th><th>Artifact produced</th><th>Which gate consumes it</th></tr>
-      <tr><td>LEAD</td><td>Goal intake: a new engineering goal becomes independent sessions with assigned roles</td><td>A goal decomposed into sessions</td><td>No eligibility gate (weak LEAD intake)</td></tr>
-      <tr><td>DISCOVERY</td><td>Genesis requirements stage: agent slots research while context moves between stages</td><td>Requirements output in the pipeline</td><td>Stage transition, configurable; not a formal evidence gate</td></tr>
-      <tr><td>PROBLEM_DEFINITION</td><td>Genesis requirements stage refines the problem before planning</td><td>Requirements artifact</td><td>Same stage transition</td></tr>
-      <tr><td>PROPOSAL</td><td>Not covered &mdash; no pricing, quoting or client communication</td><td>&mdash;</td><td>Outside the tool (correctly so)</td></tr>
-      <tr><td>SPECIFICATION</td><td>Genesis planning stage</td><td>Plan artifact passed between sessions</td><td>Stage transition</td></tr>
-      <tr><td>ARCHITECTURE</td><td>Genesis design stage</td><td>Design artifact</td><td>Stage transition</td></tr>
-      <tr><td>DEVELOPMENT</td><td>Genesis implementation and the Evolution loop: multiple agent sessions in parallel, workspace state and handoffs preserved</td><td>Code changes in the workspace; session records under <code>.agent-team/</code></td><td>Stage transition plus human visibility (work stays interruptible)</td></tr>
-      <tr><td>QA</td><td>Genesis testing stage; Evolution test sessions; diagnostics and test runs available in-app</td><td>Test results and diagnostics</td><td>Stage transition consuming test evidence</td></tr>
-      <tr><td>SECURITY</td><td>Genesis security review stage &mdash; a dedicated pipeline stage, rare at this size</td><td>Security review output</td><td>Stage transition before implementation is accepted</td></tr>
-      <tr><td>CEO_REVIEW</td><td>The Intervention loop: the engineer is pulled in when ambiguity, risk, conflict, external impact or an irreversible decision appears; acceptance evidence is collected</td><td>Acceptance evidence; reviewed diffs</td><td>Human judgment at defined trigger points (by design, not enforced by a gate engine)</td></tr>
-      <tr><td>RELEASE</td><td>Not covered &mdash; no deployment or release stage</td><td>&mdash;</td><td>Outside the tool</td></tr>
-      <tr><td>MAINTENANCE</td><td>The Evolution loop: continuous development of an existing project through coordinated sessions</td><td>Feature/fix session outputs</td><td>Stage transitions within Evolution</td></tr>
-      <tr><td>REUSABLE_COMPONENT</td><td>Partial: workspace-scoped project intelligence (<code>.agent-team/</code>) carries state, prior runs and handoffs forward; not packaged reusable components</td><td>Persistent workspace intelligence</td><td>Reuse input (partial)</td></tr>
+      <tr><th>Agency OS stage</th><th>Strands Factory coverage</th><th>Artifact produced</th><th>Gate that consumes it</th></tr>
+      <tr><td>LEAD</td><td>None &mdash; no client intake; it serves internal repositories, not client acquisition</td><td>&mdash;</td><td>&mdash;</td></tr>
+      <tr><td>DISCOVERY</td><td>Partial: subagents "explore the codebase" at the fast tier; the <code>bug-verify</code> skill reproduces bugs</td><td>Exploration reports, reproduction scripts</td><td>Orchestrator synthesis</td></tr>
+      <tr><td>PROBLEM_DEFINITION</td><td>Partial: issue triage and reproduction turn a vague report into a verified, reproducible problem</td><td>Labeled, verified issue</td><td>Human triage decision</td></tr>
+      <tr><td>PROPOSAL</td><td>None &mdash; no client-facing proposal or pricing stage</td><td>&mdash;</td><td>&mdash;</td></tr>
+      <tr><td>SPECIFICATION</td><td>Strong by design: the Rust build ran on a ~20,000-word human-approved spec with 77 binding decisions; skills carry procedure + roles + <code>GOALS.md</code></td><td>Spec, skill folders, acceptance criteria</td><td>Goal loop (critic)</td></tr>
+      <tr><td>ARCHITECTURE</td><td>Partial: humans and strongest models write the design; the agent does not own architecture</td><td>Design decisions (logged)</td><td>Human review of the decision log</td></tr>
+      <tr><td>DEVELOPMENT</td><td>Core strength: <code>implement</code> skill turns an issue into a pull request with tests; parallel subagents in one sandbox; orchestrator re-runs checks before accepting subagent work</td><td>Branch + pull request + tests</td><td>Goal loop, then CI</td></tr>
+      <tr><td>QA</td><td>Core strength: critic agent re-reads files, re-runs tests, checks every claim; e.g. goal "every changed behaviour has a test that fails without the change (spot-check one)"</td><td>Critic verdict (pass / specific miss)</td><td>Goal loop (up to 3 attempts)</td></tr>
+      <tr><td>SECURITY</td><td>Indirect only: no dedicated security-scanning stage; protection comes from the trust boundary (credential split, sandbox, GitHub allow-lists, write-operation allow-list, audit job)</td><td>Audit records of the agent's GitHub actions</td><td>Ingress + operation allow-lists</td></tr>
+      <tr><td>CEO_REVIEW</td><td>Strong analog: every decision logged with context/options/choice; 291 decisions human-reviewed in the Rust build; every PR needs maintainer approval</td><td>Decision log; pull request</td><td>Human merge approval (GitHub branch protection)</td></tr>
+      <tr><td>RELEASE</td><td>Partial: drafts release notes, reviews dependency bumps; releases still human-driven</td><td>Release-notes drafts, dependency reviews</td><td>Human release decision</td></tr>
+      <tr><td>MAINTENANCE</td><td>Core strength: scheduled jobs (daily issue triage, dependency review, parity sync, test simplification, self-activity review)</td><td>Scheduled run reports</td><td>Human reads the reports</td></tr>
+      <tr><td>REUSABLE_COMPONENT</td><td>Partial: skills are reusable folders, and deployments can add their own; no component library concept</td><td>Skill folders, subharness designs</td><td>Human skill review</td></tr>
     </table>
-    <p class="muted">Verified from the README and commit history (Dec 3, 2026). Honest reading: strongest stages are SECURITY (a dedicated stage, unusual in this category), DEVELOPMENT/MAINTENANCE (the Evolution loop is the daily center) and CEO_REVIEW (Intervention triggers are explicit). Weakest are PROPOSAL and RELEASE, which are absent by design.</p>
   </section>
 
   <section>
     <h2>Honest Gaps</h2>
     <ul>
-      <li><strong>No proposal or client-facing stage:</strong> commercial decisions stay in Agency OS, where they belong.</li>
-      <li><strong>No release/deployment stage:</strong> nothing ships from inside Navide; Agency OS RELEASE stays untouched.</li>
-      <li><strong>No gate engine:</strong> stage transitions are configurable pipeline steps, not a gate engine with authoritative <code>project-state.json</code>, enforced evidence validation and rollback. It complements <code>gate_engine.py</code>; it must never replace it.</li>
-      <li><strong>Young project, thin independent validation:</strong> 45 search-reported stars, and the README itself admits the only dogfooding proof is first-party. Expect rough edges; verify everything before relying on it.</li>
-      <li><strong>External filler (untested):</strong> no verified external tool integration today. Its security review stage exists, but its depth is unverified &mdash; treat it as an agent-produced review, not a scanner, until tested.</li>
-      <li><strong>Coordination, not sandboxing:</strong> agents still execute with your user permissions; the environment makes work visible and interruptible, it does not contain a compromised agent.</li>
+      <li><strong>LEAD, PROPOSAL:</strong> nothing client-facing. This is a maintainer for your own repositories, not a client-delivery pipeline.</li>
+      <li><strong>SECURITY:</strong> no dedicated security-scanning stage. The security model is about <em>containment</em> (what the agent can reach), not about finding vulnerabilities in the code it writes. Verified from the README and the announcement post: reviews test behavior, but no SAST or dependency-vulnerability scanning stage exists.</li>
+      <li><strong>CEO_REVIEW for commercial decisions:</strong> the human gate covers merges and decisions, not pricing, scope changes or client acceptance.</li>
+      <li><strong>REUSABLE_COMPONENT:</strong> skills are reusable, but there is no curated component library.</li>
+      <li><strong>Biggest gap-filler:</strong> none recommended today &mdash; the honest position is that Agency OS keeps its own SECURITY stage and gate engine; Strands Factory complements, and never replaces, either. (The team's separate AWS Emulator factory does run a merge gate with security checks, but that stage is not part of Strands Factory.)</li>
     </ul>
   </section>
 
   <section>
-    <h2>Why It Fits Agency OS</h2>
+    <h2>Why it fits Agency OS</h2>
     <ul>
-      <li><strong>Judgment reserved for humans:</strong> the Intervention loop explicitly routes ambiguity, risk, conflict, external impact and irreversible decisions back to the engineer &mdash; the same philosophy as Agency OS's human-approval points for scope, acceptance and release.</li>
-      <li><strong>Context is treated as project state:</strong> session information, prior runs and handoffs persist in workspace-scoped files excluded from Git &mdash; a cousin of the living <code>project-state.json</code> discipline, though far weaker and not gate-enforced.</li>
-      <li><strong>Acceptance evidence as a first-class concept:</strong> the README names acceptance evidence as a core input, matching Agency OS's rule that agents must never invent approvals or evidence.</li>
-      <li><strong>Honest self-assessment:</strong> a project that publishes "this is dogfooding evidence, not customer validation" is exhibiting exactly the no-invented-claims discipline Agency OS governance demands.</li>
-      <li><strong>Parallel, role-assigned sessions:</strong> specialized agents coordinated through roles and handoffs rather than one undifferentiated chat &mdash; structurally similar to Agency OS's orchestrator-plus-specialists model. Compatibility: plausible, untested &mdash; nothing indicates it reads <code>project-state.json</code> or speaks Agency OS gates; its artifacts would enter governance as candidate evidence only.</li>
+      <li><strong>Agents must never invent facts or evidence:</strong> the critic "checks the agent's claims for itself" &mdash; it reads the files, re-runs the tests, and asks GitHub whether the pull request exists. A claim is not evidence; a re-run is.</li>
+      <li><strong>Evidence validated before advancing:</strong> the goal loop returns work with the specific requirement it missed, up to three attempts. Passing is defined by written acceptance criteria (<code>GOALS.md</code>), not by the worker's confidence.</li>
+      <li><strong>Human approval points:</strong> a maintainer approves every change before it merges; the agent's GitHub account has roughly the standing of an outside contributor (no org membership, fork + PR only, branch protection requiring human approval). That is the shape of Agency OS's CEO_REVIEW/RELEASE gates.</li>
+      <li><strong>Living project-state:</strong> sessions are durable and state lives outside the model's memory; the nine-hour build sessions recovered position "by reading the branch, which held the code and the spec. It didn't rely on what earlier sessions remembered." State in artifacts, not in agent memory &mdash; the same principle as <code>project-state.json</code>.</li>
+      <li><strong>Decision logging:</strong> every autonomous decision recorded with context, options and choice, then human-reviewed (291 logged, 24 revised). This is the closest open-source analog found so far to an evidence-first decision ledger.</li>
     </ul>
   </section>
 
   <section>
     <h2>Limitations, Risks &amp; Human Review</h2>
     <ul>
-      <li><strong>Maturity risk:</strong> 45 search-reported stars and v0.2.x versioning mean an immature product. Keep it on scratch projects until you have personally verified its stage outputs.</li>
-      <li><strong>Platform:</strong> native Windows support with installers and a measured 1.8 s packaged cold start (self-reported in the 0.2.52 changelog), but this remains a young Electron app; expect occasional platform-specific bugs (0.2.52 itself fixed a stuck-process notice).</li>
-      <li><strong>Costs:</strong> free code, paid agents &mdash; parallel Genesis sessions multiply model usage. Cap the agent subscriptions you connect before the first parallel run.</li>
-      <li><strong>Unattended-run safety:</strong> the design favors visibility and interruption, but parallel sessions can still act on your workspace. Use a disposable clone for first runs, and never point it at a client repository unsupervised.</li>
-      <li><strong>Workspace intelligence is private by exclusion, not by encryption:</strong> <code>.agent-team/</code> is kept out of Git; confirm it is also excluded from anything you share or back up.</li>
-      <li><strong>Human review points:</strong> accepting Genesis stage outputs, reviewing diffs before merge, Intervention decisions, and every client release. None of these should be automated away.</li>
+      <li><strong>Experimental, cloud-only:</strong> the README calls it experimental; treat agent comments and PRs as suggestions. There is no local mode &mdash; every useful run touches your AWS bill (AgentCore, EC2 sandboxes, Bedrock tokens).</li>
+      <li><strong>Unattended-run safety:</strong> the team accepts that a bad run can post a misleading comment, mislabel an issue or open an unwanted PR. Containment, not perfection: GitHub permissions, allow-lists and a separate audit job bound the blast radius. Replicate the same containment before any unattended Agency OS run.</li>
+      <li><strong>Slower by design:</strong> the goal loop makes each task take longer; a result you can rely on costs latency. Budget for it.</li>
+      <li><strong>Ambiguity ceiling:</strong> the team's own lesson &mdash; the Rust build worked because "low ambiguity matters more than low complexity" and a cheap oracle (tests) existed. Factories stall on poorly defined work; Agency OS's DISCOVERY/PROBLEM_DEFINITION stages must still remove ambiguity first.</li>
+      <li><strong>Windows:</strong> fine for the client CLI and portal; the sandbox targets Linux environments. Test the CLI wheel on Windows before standardizing on it.</li>
+      <li><strong>Vendor gravity:</strong> built on Amazon Bedrock AgentCore; some scheduled jobs in the team's own deployment use private skills not in the repository, so the reference repo is not the full picture of their production setup.</li>
     </ul>
   </section>
 
   <section>
-    <h2>Test Today: a 30-minute Windows-native scratch-repo run</h2>
+    <h2>Test Today (Windows-friendly, scratch-repo-only, cost-capped)</h2>
     <ul>
-      <li><strong>Setup (10 min, scratch repo only):</strong> download the v0.2.52 Windows installer from the <a href="https://github.com/Navide-dev/Navide/releases/tag/v0.2.52">release page</a>, install, and open a throwaway repository with a trivial test suite.</li>
-      <li><strong>Genesis run (10 min):</strong> start one small Genesis pipeline on a tiny feature. Watch how context moves from requirements through planning, design, implementation, security review and testing, and inspect what the security-review stage actually produces &mdash; is it a real review or a paragraph of confidence?</li>
-      <li><strong>Intervention check (5 min):</strong> deliberately introduce an ambiguous requirement mid-run and confirm the app pulls you in at a defined point instead of letting the agents guess.</li>
-      <li><strong>State check (5 min):</strong> close the app, reopen, and verify session state and handoffs survived via <code>.agent-team/</code> &mdash; and that the folder really is excluded from Git.</li>
-      <li><strong>Expected results:</strong> one completed Genesis run, one inspected security review, one triggered Intervention, one verified state restore. If the security review stage turns out to be shallow or Intervention never triggers, drop the verdict to INVESTIGATE.</li>
+      <li><strong>Free 30-minute test (do this first):</strong> read the factory's <a href="https://github.com/strands-agents/devtools/blob/main/strands-factory/docs/security.md">security model</a> and the announcement post's decision-log examples, then steal the pattern: write a 5-line <code>GOALS.md</code> for one Agency OS QA gate and have a second agent session verify a first session's work against it before you review. Zero AWS spend, zero new installs.</li>
+      <li><strong>If you deploy (optional, costs real money):</strong> follow <a href="https://github.com/strands-agents/devtools/blob/main/strands-factory/docs/deploy.md">docs/deploy.md</a> in a throwaway AWS account, with a fresh deployment that has no GitHub write access and only your scratch repository allow-listed. Pin the GitHub Action to a commit SHA. Set an AWS budget alarm before the first run.</li>
+      <li><strong>Never:</strong> point any run at a client repository, an organization repo, or a token with org membership on a first pass.</li>
     </ul>
   </section>
 
   <section>
-    <h2>Agency OS Integration Proposal: borrow "Intervention triggers" into the CEO_REVIEW gate policy of the existing gate engine</h2>
+    <h2>Agency OS Integration Proposal: borrow the "critic goal loop" into the QA gate</h2>
     <ul>
-      <li><strong>Problem solved:</strong> Agency OS human-approval points are scheduled by stage, but the highest-value moments are often mid-stage &mdash; exactly when an agent hits ambiguity, risk or an irreversible action and quietly guesses instead of asking.</li>
-      <li><strong>Workflow improved:</strong> add Navide-style trigger categories (ambiguity, risk, conflict, external impact, irreversible decision) to the CEO_REVIEW gate policy so the gate engine requires a paused-for-human record when an agent logs one of these events, instead of letting the stage complete unattended.</li>
-      <li><strong>Lifecycle point:</strong> CEO_REVIEW gate policy only. LEAD intake, PROPOSAL, SPECIFICATION, SECURITY, RELEASE, <code>gate_engine.py</code> enforcement, <code>project-state.json</code> authority and all human approvals stay exactly as they are.</li>
-      <li><strong>How results are validated:</strong> the gate engine continues to require persisted evidence &mdash; a trigger record plus the agent's question and the human answer qualify as candidate evidence; the agent's claim that "it was probably fine" does not.</li>
-      <li><strong>Smallest safe experiment:</strong> add the trigger rule to one project's CEO_REVIEW policy and run one feature; count how many silent guesses it catches. Compatibility plausible/untested.</li>
+      <li><strong>Problem solved:</strong> an Agency OS agent currently self-reports that its DEVELOPMENT output meets the gate criteria. Self-grading is the weakest link in any evidence chain.</li>
+      <li><strong>Workflow improved:</strong> before the QA gate accepts a claim, the gate engine (unchanged) requires a second, independent agent session &mdash; fresh context, read-only on the claim's evidence &mdash; to re-verify each criterion (re-run the test, check the file, confirm the artifact exists) and emit its own verdict as candidate evidence. The worker's claim alone no longer qualifies as evidence.</li>
+      <li><strong>Lifecycle point:</strong> QA gate evidence rule only. LEAD intake, PROPOSAL, SPECIFICATION, SECURITY, CEO_REVIEW, RELEASE, <code>gate_engine.py</code> enforcement, <code>project-state.json</code> authority and all human approvals stay exactly as they are.</li>
+      <li><strong>How results are validated:</strong> the critic session's verdict becomes candidate evidence only if it names what it re-ran or re-read; "looks good to me" does not qualify. Three failed critic rounds = gate failure back to DEVELOPMENT, mirroring the factory's 3-attempt limit.</li>
+      <li><strong>Smallest safe experiment:</strong> apply the critic rule to one feature's QA gate this week and count how many self-reported passes fail a fresh-context re-check. Compatibility plausible/untested.</li>
     </ul>
   </section>
 
   <section>
-    <h2>Daily Learning: "coordination is the bottleneck" &mdash; and its silent failure mode</h2>
+    <h2>Daily Learning: "the critic, not the confidence" &mdash; and its silent failure mode</h2>
     <ul>
-      <li><strong>Concept (simple English):</strong> when one engineer directs many agents, the scarce resource is no longer code-writing ability but direction: who owns which outcome, what context each session needs, where sessions overlap, and when a human must decide. Navide's whole design follows from moving coordination into the environment instead of into your memory.</li>
-      <li><strong>How an AI agent might get it wrong:</strong> two parallel agents implement the same feature from slightly different assumptions; each is locally confident, neither invents a fact, and the merged result is contradictory code with clean commit messages. Coordination failures produce plausible artifacts, not error messages.</li>
-      <li><strong>How you recognize the failure:</strong> duplicated logic across files from different sessions; handoff notes that summarize instead of transferring state; sessions whose context was "copied over" rather than derived from the workspace; integration bugs that only appear where two sessions' outputs meet.</li>
-      <li><strong>What detects it:</strong> in Agency OS, the gate engine should require each DEVELOPMENT-stage session to declare the handoff artifact it consumed, and the gate should diff parallel session outputs for overlapping scope before allowing QA to start. Undeclared overlap is a gate failure, not a code smell.</li>
+      <li><strong>Concept (simple English):</strong> a claim about finished work is not evidence of finished work. In Strands Factory, a second agent with the same tools re-derives the evidence (re-runs the test, reads the file, queries GitHub) before the work is called done. The verifier's job is to try to fail the claim, not to agree with it.</li>
+      <li><strong>How an AI agent might get it wrong:</strong> a critic agent that shares the worker's context tends to inherit its reasoning and rubber-stamp it &mdash; the Strands team gives subagents fresh context precisely because a reviewer that has read the author's reasoning tends to agree with it. A critic that merely rephrases the worker's summary adds no evidence at all.</li>
+      <li><strong>How you recognize the failure:</strong> the critic's verdict paraphrases the worker's report instead of naming what it re-ran or re-read; verdicts are uniformly positive; the critic never sends work back.</li>
+      <li><strong>What detects it:</strong> in Agency OS, the gate engine should require every QA-stage critic verdict to cite concrete re-executed evidence (a test run, a file diff, an artifact check), and should flag critic sessions that return zero rejections across many reviews. A critic that never says "missed" is a rubber stamp, not a gate.</li>
     </ul>
   </section>
 
   <section>
     <h2>Final Summary</h2>
     <ul>
-      <li><strong>Best discovery today:</strong> <a href="https://github.com/Navide-dev/Navide">Navide-dev/Navide</a> &mdash; an MIT-licensed, local-first desktop environment for one engineer directing multiple coding agents: Genesis pipeline (requirements, planning, design, implementation, security review, testing), a daily Evolution loop, explicit human Intervention triggers, and workspace-scoped project intelligence that survives sessions (v0.2.52 released Dec 2, 2026; MIT verified; Windows/macOS/Linux). Verdict: TEST NOW &mdash; on a scratch repo, supervised, with capped agent budgets.</li>
-      <li><strong>Best quality improvement:</strong> Intervention triggers &mdash; a defined vocabulary of moments (ambiguity, risk, conflict, external impact, irreversible decision) that must return control to the human instead of being guessed through.</li>
-      <li><strong>Best Agency OS integration:</strong> port Intervention trigger categories into the CEO_REVIEW gate policy of the existing gate engine; governance, <code>project-state.json</code> and <code>gate_engine.py</code> stay exactly as they are. Compatibility plausible/untested.</li>
-      <li><strong>One action today:</strong> install v0.2.52 on a scratch repo and run one small Genesis pipeline &mdash; specifically to inspect what the security-review stage produces and whether Intervention actually pulls you in.</li>
+      <li><strong>Best discovery today:</strong> <a href="https://github.com/strands-agents/devtools">strands-agents/devtools (Strands Factory)</a> &mdash; the open-source (Apache 2.0, verified), AWS-deployed autonomous maintainer factory: one orchestrating agent + parallel fresh-context subagents on three model tiers, a credential-split sandbox, a goal loop judged by an independent critic, human-approved pull requests and self-created scheduled maintenance jobs. Open-sourced Dec 1, 2026; latest commit Nov 27, 2026. Verdict: TEST NOW &mdash; the free GOALS.md + second-session critic pattern today; deploy only in a throwaway AWS account.</li>
+      <li><strong>Best quality improvement:</strong> the goal-loop critic &mdash; verification re-derived by a separate agent against written acceptance criteria, instead of the worker grading itself.</li>
+      <li><strong>Best Agency OS integration:</strong> port the critic goal loop into the QA gate evidence rule; <code>gate_engine.py</code>, <code>project-state.json</code> and all governance stay exactly as they are. Compatibility plausible/untested.</li>
+      <li><strong>One action today:</strong> write a 5-line GOALS.md for one of your QA gate criteria and have a fresh agent session verify it &mdash; no installs, no AWS, 30 minutes.</li>
     </ul>
   </section>
 </div>
